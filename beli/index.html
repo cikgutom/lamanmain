@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montessori Cikgu Tom: bilik main untuk anak prasekolah</title>
+<meta name="description" content="18 aktiviti gaya Montessori dalam Bahasa Melayu. Bayar sekali, boleh main tanpa internet.">
+<link rel="icon" href="../icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<main>
+<section class="atas">
+<h1>Bilik main yang tenang untuk anak prasekolah</h1>
+<p>Montessori Cikgu Tom ada 18 aktiviti gaya Montessori. Anak main ikut rentak sendiri, tanpa markah dan tanpa jam.</p>
+<a class="btn" href="#beli">Beli RM24</a>
+<img src="bilik.jpg" alt="Bilik main dalam app: ketik mainan untuk mula aktiviti" width="900">
+</section>
+<section>
+<h2>Apa yang anak buat</h2>
+<div class="tiga">
+<figure><img src="huruf.jpg" alt="Huruf Pasir"><figcaption><b>Surih Huruf Pasir</b> sambil dengar sebutannya</figcaption></figure>
+<figure><img src="dino.jpg" alt="Tetas telur dinosaur"><figcaption><b>Tetas telur</b> dan gali fosil dinosaur</figcaption></figure>
+<figure><img src="emosi.jpg" alt="Aktiviti Emosi"><figcaption><b>Kenal emosi</b> melalui cerita pendek</figcaption></figure>
+</div>
+<p>Ada juga Nombor &amp; Manik, Isih, Kehidupan Harian, Lukis, Gambang, Blok, Buih, Bayang Haiwan, Teka-teki, Kenderaan, Dapur, Pakai Baju, Kebun, Padan Pasangan dan Ikut Corak.</p>
+</section>
+<section>
+<h2>Yang anda dapat</h2>
+<ul>
+<li>Bayar sekali sahaja, tiada langganan</li>
+<li>Suara Bahasa Melayu yang jelas untuk huruf, nombor dan cerita. Mod English guna suara peranti.</li>
+<li>Boleh main tanpa internet selepas diaktifkan</li>
+<li>Untuk telefon, tablet atau komputer melalui pelayar</li>
+<li>1 kod untuk 1 peranti, dan boleh dipindah sendiri sekali</li>
+</ul>
+</section>
+<section id="beli">
+<h2>Beli sekarang, RM24</h2>
+<p>Kod akses keluar sebaik sahaja bayaran disahkan, dan turut dihantar ke e-mel anda.</p>
+<form>
+<label for="nama">Nama</label><input id="nama" required maxlength="60" autocomplete="name">
+<label for="emel">E-mel</label><input id="emel" type="email" required maxlength="100" autocomplete="email">
+<label for="tel">Nombor telefon</label><input id="tel" type="tel" required inputmode="tel" autocomplete="tel" placeholder="0123456789">
+<button class="btn">Bayar melalui ToyyibPay</button>
+<p id="m" role="status"></p>
+</form>
+<p class="kecil">Maklumat ini hanya digunakan untuk bayaran, penghantaran kod dan bantuan pembelian. Bayaran diproses oleh ToyyibPay. App ini tidak meminta data anak.</p>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),RALAT={borang:'Semak semula nama, e-mel dan nombor telefon.',tutup:'Jualan belum dibuka. Cuba lagi nanti.'};
+$('form').onsubmit=async e=>{e.preventDefault();const b=$('form button');b.disabled=true;$('#m').textContent='Sekejap, membuka halaman bayaran...';
+try{const j=await(await fetch('https://script.google.com/macros/s/AKfycbxJUefAwykrrkgUnmCfts0YyxpOWmf8mljZfu3hIuGcADN7_v8mYmn6P3uE-3dvaRHp/exec',{method:'POST',body:JSON.stringify({aksi:'bil',nama:$('#nama').value,emel:$('#emel').value,tel:$('#tel').value}),signal:AbortSignal.timeout(60000)})).json();
+if(/^https:\/\/(dev\.)?toyyibpay\.com\/\w+$/.test(j.url||''))return location.href=j.url;$('#m').textContent=RALAT[j.ralat]||'Sistem sibuk. Cuba sekali lagi.'}
+catch(x){$('#m').textContent='Tidak dapat dihubungi. Semak internet dan cuba lagi.'}b.disabled=false};
+addEventListener('pageshow',()=>{$('form button').disabled=false;$('#m').textContent=''});
+</script>
+</body>
+</html>

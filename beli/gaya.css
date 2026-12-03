@@ -1,0 +1,11 @@
+:root{color-scheme:light}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#e4f0f1;color:#1d2a33;font:18px/1.55 "Baloo 2",system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:24px 16px 56px}main.sempit{max-width:520px;background:#fff;border-radius:24px;margin:24px auto;padding:24px;width:calc(100% - 32px)}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:8px 0 12px;text-wrap:balance}.sempit h1{font-size:30px}h2{font-size:26px;line-height:1.2;margin:0 0 12px}
+section{margin-top:48px}.atas{margin-top:8px}p{margin:0 0 14px;max-width:62ch}ul{margin:0;padding-left:22px}li{margin:6px 0}
+img{display:block;width:100%;height:auto;border-radius:20px}.atas img{margin-top:24px}
+.tiga{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-bottom:18px}figure{margin:0}figure img{aspect-ratio:828/434}figcaption{margin-top:8px}
+.btn,button{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:999px;background:#e4f0f1;color:#1d2a33;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.btn{background:#f2b632;color:#3a2a05}button:disabled{opacity:.6}:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
+#beli{background:#fff;border-radius:24px;padding:24px;max-width:560px}label{display:block;margin:14px 0 4px;font-weight:700}input{width:100%;min-height:52px;padding:0 14px;border:2px solid #a9b8c2;border-radius:14px;font:inherit}
+form .btn{width:100%;margin:20px 0 10px}#m{min-height:26px}.kecil{font-size:15px;color:#53636e}#kod{font-size:28px;font-weight:700;user-select:all}#buka{width:100%;margin:16px 0}

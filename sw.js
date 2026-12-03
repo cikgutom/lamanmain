@@ -1,5 +1,5 @@
 /* Offline Montessori. Templat: buat_fail.mjs isi __VERSI__ dan tulis ke terbit/sw.js (versi bertukar sendiri setiap binaan). */
-const CACHE='laman-main-f242d79bd2f0',FONTS='laman-main-fon';
+const CACHE='laman-main-b001bfe0a550',FONTS='laman-main-fon';
 const FILES=['index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 const CSS='https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap';
 // Fon: cuba simpan sekali, tapi jangan gagalkan pemasangan kalau tak dapat
@@ -14,6 +14,7 @@ self.addEventListener('fetch',e=>{
   const r=e.request,u=new URL(r.url);if(r.method!=='GET')return;
   const font=/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
   if(u.origin!==location.origin&&!font)return;
+  if(u.pathname.includes('/beli/'))return; // halaman jualan sentiasa dari internet
   e.respondWith((async()=>{
     const c=await caches.open(font?FONTS:CACHE);
     const hit=await c.match(r.mode==='navigate'?'index.html':r,{ignoreVary:true,ignoreSearch:!font});

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Pembelian: Montessori Cikgu Tom</title>
+<link rel="icon" href="../icon-192.png">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<main class="sempit">
+<h1 id="t">Menyemak bayaran...</h1>
+<p id="m" role="status">Jangan tutup halaman ini.</p>
+<div id="ok" hidden>
+<p>Kod akses anda:</p>
+<p id="kod"></p>
+<button type="button" id="salin">Salin kod</button>
+<p id="ios" hidden><b>iPhone atau iPad:</b> tekan Buka app, kemudian Share &gt; Add to Home Screen. Buka ikon Montessori dan masukkan kod di situ. Kod hanya untuk 1 peranti, jadi jangan masukkan dalam Safari dahulu.</p>
+<a class="btn" id="buka">Buka app</a>
+<p class="kecil">Kod ini turut dihantar ke e-mel anda. Semak folder Spam jika tiada.</p>
+</div>
+<button type="button" id="lagi" class="btn" hidden>Semak sekali lagi</button>
+<a id="balik" href="./" hidden>Kembali ke halaman beli</a>
+</main>
+<script>
+const $=s=>document.querySelector(s),q=new URLSearchParams(location.search),ref=q.get('order_id')||'',w=ms=>new Promise(r=>setTimeout(r,ms));
+const papar=(t,m)=>{$('#t').textContent=t;$('#m').textContent=m};
+async function semak(){$('#lagi').hidden=$('#balik').hidden=true;papar('Menyemak bayaran...','Jangan tutup halaman ini.');
+if(!/^[0-9a-f]{32}$/.test(ref)){$('#balik').hidden=false;return papar('Pesanan tidak dijumpai','Buka semula halaman ini selepas membuat bayaran.')}
+for(let i=0;i<(q.get('status_id')=='3'?1:8);i++){if(i)await w(4000);let j={};
+try{j=await(await fetch('https://script.google.com/macros/s/AKfycbxJUefAwykrrkgUnmCfts0YyxpOWmf8mljZfu3hIuGcADN7_v8mYmn6P3uE-3dvaRHp/exec',{method:'POST',body:JSON.stringify({aksi:'status',ref}),signal:AbortSignal.timeout(45000)})).json()}catch(e){}
+if(j.kod){papar('Terima kasih!','Bayaran anda sudah disahkan.');$('#kod').textContent=j.kod;$('#buka').href='../#kod='+encodeURIComponent(j.kod);
+$('#ios').hidden=!(/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1));$('#ok').hidden=false;return}
+if(j.ralat=='tiada'){$('#balik').hidden=false;return papar('Pesanan tidak dijumpai','Semak e-mel anda untuk kod akses.')}}
+$('#lagi').hidden=$('#balik').hidden=false;
+q.get('status_id')=='3'?papar('Bayaran tidak berjaya','Tiada kod dikeluarkan. Anda boleh cuba beli semula.'):papar('Bayaran belum disahkan','Jika anda sudah membayar, tunggu seminit dan semak lagi. Jangan bayar dua kali.')}
+$('#lagi').onclick=semak;$('#salin').onclick=async()=>{try{await navigator.clipboard.writeText($('#kod').textContent);$('#salin').textContent='Sudah disalin'}catch(e){getSelection().selectAllChildren($('#kod'))}};semak();
+</script>
+</body>
+</html>
