@@ -1,5 +1,5 @@
 /* Offline Montessori. Templat: buat_fail.mjs isi __VERSI__ dan tulis ke terbit/sw.js (versi bertukar sendiri setiap binaan). */
-const CACHE='laman-main-8cb373accdba',FONTS='laman-main-fon';
+const CACHE='laman-main-f242d79bd2f0',FONTS='laman-main-fon';
 const FILES=['index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 const CSS='https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap';
 // Fon: cuba simpan sekali, tapi jangan gagalkan pemasangan kalau tak dapat
