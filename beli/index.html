@@ -50,10 +50,10 @@
 </section>
 </main>
 <script>
-const $=s=>document.querySelector(s),RALAT={borang:'Semak semula nama, e-mel dan nombor telefon.',tutup:'Jualan belum dibuka. Cuba lagi nanti.'};
+const $=s=>document.querySelector(s),MEDAN={nama:'Semak nama: mesti ada huruf.',emel:'Semak e-mel: contohnya nama@gmail.com.',tel:'Semak nombor telefon: contohnya 0123456789.'},RALAT={borang:'Semak semula nama, e-mel dan nombor telefon.',tutup:'Jualan belum dibuka. Cuba lagi nanti.'};
 $('form').onsubmit=async e=>{e.preventDefault();const b=$('form button');b.disabled=true;$('#m').textContent='Sekejap, membuka halaman bayaran...';
 try{const j=await(await fetch('https://script.google.com/macros/s/AKfycbxJUefAwykrrkgUnmCfts0YyxpOWmf8mljZfu3hIuGcADN7_v8mYmn6P3uE-3dvaRHp/exec',{method:'POST',body:JSON.stringify({aksi:'bil',nama:$('#nama').value,emel:$('#emel').value,tel:$('#tel').value}),signal:AbortSignal.timeout(60000)})).json();
-if(/^https:\/\/(dev\.)?toyyibpay\.com\/\w+$/.test(j.url||''))return location.href=j.url;$('#m').textContent=RALAT[j.ralat]||'Sistem sibuk. Cuba sekali lagi.'}
+if(/^https:\/\/(dev\.)?toyyibpay\.com\/\w+$/.test(j.url||''))return location.href=j.url;$('#m').textContent=MEDAN[j.medan]||RALAT[j.ralat]||'Sistem sibuk. Cuba sekali lagi.';if(MEDAN[j.medan])$('#'+j.medan).focus()}
 catch(x){$('#m').textContent='Tidak dapat dihubungi. Semak internet dan cuba lagi.'}b.disabled=false};
 addEventListener('pageshow',()=>{$('form button').disabled=false;$('#m').textContent=''});
 </script>
